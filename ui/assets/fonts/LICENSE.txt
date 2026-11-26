@@ -1,0 +1,13 @@
+Inter font
+==========
+
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+Full license text: https://scripts.sil.org/OFL
+
+Files bundled here (woff2, subset latin / latin-ext, variable weight axis):
+  - inter-latin-wght-normal.woff2
+  - inter-latin-ext-wght-normal.woff2
+
+They are embedded locally so the application works without internet access.

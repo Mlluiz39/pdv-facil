@@ -1,0 +1,82 @@
+{
+  "name": "pdv-offline",
+  "productName": "PDV Offline",
+  "version": "1.2.0",
+  "description": "PDV offline para Windows 11: vendas, caixa, estoque, leitor de código de barras e relatórios com banco SQLite local",
+  "main": "electron/main.js",
+  "author": {
+    "name": "MLLuiz DevTech"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev --remote-debugging-port=9222",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "test:ui": "node scripts/e2e.mjs",
+    "icons": "python3 scripts/make-icons.py",
+    "check": "python3 scripts/check-syntax.py",
+    "pack:win": "electron-builder --win --x64 --dir",
+    "dist:win": "electron-builder --win nsis portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "br.com.mlluiz.pdvoffline",
+    "productName": "PDV Offline",
+    "copyright": "Copyright © 2026 MLLuiz DevTech",
+    "asar": true,
+    "compression": "normal",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "ui/**/*",
+      "package.json",
+      "!**/*.map",
+      "!**/*.md"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "artifactName": "PDV-Offline-${version}-${arch}.${ext}",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PDV Offline",
+      "uninstallDisplayName": "PDV Offline",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "PDV-Offline-Portatil-${version}.${ext}"
+    }
+  }
+}

@@ -1,0 +1,177 @@
+@font-face {
+  font-family: 'Inter var';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../assets/fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter var';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../assets/fonts/inter-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ==========================================================================
+   Tokens de design — extraídos da referência visual (apresentacao_sistema_pdv)
+   Paleta creme quente + terracota + verde, com chips pastel por categoria.
+   ========================================================================== */
+
+:root {
+  /* Superfícies */
+  --canvas: #f7f2ea;
+  --canvas-deep: #f1e9de;
+  --canvas-line: #eae0d1;
+  --surface: #ffffff;
+  --surface-tinted: #fffdfa;
+  --surface-sunken: #faf5ed;
+
+  /* Texto — todos os tons usados para texto passam em contraste AA */
+  --ink: #251a13;
+  --ink-soft: #4a3c31;
+  --ink-muted: #6e6155;
+  --ink-faint: #948578;
+
+  /* Bordas */
+  --line: #ece1d3;
+  --line-soft: #f2e9dd;
+  --line-strong: #ddcebb;
+
+  /* Marca (terracota) */
+  --brand: #d9622b;
+  --brand-strong: #b84a1b;
+  --brand-deep: #8f3a14;
+  --brand-solid: #c2541f;
+  --brand-solid-hover: #a84419;
+  --brand-soft: #fce7dc;
+  --brand-tint: #fdf2ec;
+
+  /* Semânticas */
+  --green: #17693f;
+  --green-strong: #1f7a4d;
+  --green-solid: #1a6f45;
+  --green-soft: #dcf5e6;
+  --green-tint: #eefaf2;
+
+  --sky: #0d7ea8;
+  --sky-soft: #dceffb;
+  --sky-tint: #eef7fd;
+
+  --violet: #6c4bb6;
+  --violet-soft: #f1e8ff;
+  --violet-tint: #f8f3ff;
+
+  --indigo: #3f4fa8;
+  --indigo-soft: #e6e9ff;
+  --indigo-tint: #f2f3ff;
+
+  --amber: #a4690a;
+  --amber-soft: #fdf0cd;
+  --amber-tint: #fdf8e9;
+
+  --rose: #b5344a;
+  --rose-soft: #fde4e8;
+  --rose-tint: #fdf1f3;
+
+  --teal: #10796f;
+  --teal-soft: #dcf3ef;
+  --teal-tint: #effaf8;
+
+  --pink: #a83576;
+  --pink-soft: #fce4ef;
+
+  --danger: #c02626;
+  --danger-solid: #b91f1f;
+  --danger-soft: #fee2e2;
+  --danger-tint: #fdf0f0;
+
+  /* Tipografia */
+  --font-sans: 'Inter var', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+  --text-display: clamp(26px, 2.4vw, 34px);
+  --text-h1: 28px;
+  --text-h2: 17px;
+  --text-h3: 15px;
+  --text-body: 14px;
+  --text-sm: 13px;
+  --text-xs: 12px;
+  --text-micro: 11px;
+
+  /* Espaçamento */
+  --sp-1: 4px;
+  --sp-2: 6px;
+  --sp-3: 8px;
+  --sp-4: 10px;
+  --sp-5: 12px;
+  --sp-6: 14px;
+  --sp-7: 16px;
+  --sp-8: 20px;
+  --sp-9: 24px;
+  --sp-10: 32px;
+  --sp-11: 40px;
+  --sp-12: 48px;
+
+  /* Raios */
+  --r-xs: 8px;
+  --r-sm: 10px;
+  --r-md: 13px;
+  --r-lg: 18px;
+  --r-xl: 22px;
+  --r-pill: 999px;
+
+  /* Sombras suaves e quentes */
+  --shadow-xs: 0 1px 2px rgba(58, 38, 22, 0.06);
+  --shadow-sm: 0 1px 2px rgba(58, 38, 22, 0.05), 0 3px 10px -3px rgba(58, 38, 22, 0.08);
+  --shadow-md: 0 2px 6px -2px rgba(58, 38, 22, 0.07), 0 14px 28px -14px rgba(58, 38, 22, 0.2);
+  --shadow-lg: 0 32px 64px -32px rgba(43, 28, 16, 0.34), 0 8px 20px -12px rgba(43, 28, 16, 0.16);
+  --ring: 0 0 0 3px rgba(217, 98, 43, 0.28);
+
+  /* Movimento */
+  --ease: cubic-bezier(0.2, 0.8, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur: 180ms;
+  --dur-slow: 260ms;
+
+  /* Layout — medidas extraídas da referência (1366x900) */
+  --topbar-h: 78px;          /* barra superior branca */
+  --gutter-left: 69px;       /* margem esquerda do conteúdo */
+  --gutter-right: 57px;      /* 67 px da referência − 10 px da barra de rolagem */
+  --content-max: 1230px;     /* 1366 - 69 - 67 */
+  --grid-gap: 15px;          /* vão entre cartões da grade */
+  --rail-w: 429px;           /* coluna lateral direita */
+  --rail-gap: 24px;
+  --card-kpi-w: 183px;       /* largura do cartão de indicador */
+  --card-kpi-h: 288px;       /* altura do cartão de indicador */
+  --pastel-h: 162px;         /* bloco pastel dentro do cartão */
+}
+
+/* Tons pastel para categorias/ícones (chips do design de referência) */
+:root {
+  --tone-sky-bg: var(--sky-soft);
+  --tone-sky-fg: var(--sky);
+  --tone-amber-bg: var(--amber-soft);
+  --tone-amber-fg: var(--amber);
+  --tone-violet-bg: var(--violet-soft);
+  --tone-violet-fg: var(--violet);
+  --tone-green-bg: var(--green-soft);
+  --tone-green-fg: var(--green);
+  --tone-pink-bg: var(--pink-soft);
+  --tone-pink-fg: var(--pink);
+  --tone-indigo-bg: var(--indigo-soft);
+  --tone-indigo-fg: var(--indigo);
+  --tone-rose-bg: var(--rose-soft);
+  --tone-rose-fg: var(--rose);
+  --tone-teal-bg: var(--teal-soft);
+  --tone-teal-fg: var(--teal);
+  --tone-brand-bg: var(--brand-soft);
+  --tone-brand-fg: var(--brand-strong);
+  --tone-neutral-bg: #f0f0f0;
+  --tone-neutral-fg: #5f574f;
+}
