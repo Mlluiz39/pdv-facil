@@ -1,5 +1,10 @@
 # PDV Offline — Windows 11 (v1.2.0)
 
+[![Repositório](https://img.shields.io/badge/GitHub-Mlluiz39%2Fpdv--facil-181717?logo=github)](https://github.com/Mlluiz39/pdv-facil)
+[![Baixar](https://img.shields.io/badge/Baixar-instalador%20v1.2.0-d9622b)](https://github.com/Mlluiz39/pdv-facil/releases/latest)
+
+**Baixar:** [PDV-Offline-1.2.0-x64.exe](https://github.com/Mlluiz39/pdv-facil/releases/download/v1.2.0/PDV-Offline-1.2.0-x64.exe) (instalador) · [PDV-Offline-Portatil-1.2.0.exe](https://github.com/Mlluiz39/pdv-facil/releases/download/v1.2.0/PDV-Offline-Portatil-1.2.0.exe) (portátil)
+
 Sistema de ponto de venda **100% local** para Windows 11: vendas, caixa, estoque, clientes, usuários, histórico, relatórios e comprovante em bobina de 80 mm.
 Aplicativo desktop (Electron) com **banco SQLite na própria máquina** — não precisa de internet, servidor, Docker ou conta em nuvem.
 
@@ -210,11 +215,15 @@ npm install
 npm run dist:win     # gera os .exe em dist/ (precisa de Wine no Linux)
 ```
 
-Publicar os instaladores como release (com `gh` autenticado):
+Os instaladores desta versão já estão publicados em
+**https://github.com/Mlluiz39/pdv-facil/releases/tag/v1.2.0**.
+
+Para publicar uma nova versão:
 
 ```bash
-gh release create v1.2.0 dist/PDV-Offline-1.2.0-x64.exe dist/PDV-Offline-Portatil-1.2.0.exe \
-  --title "PDV Offline 1.2.0" --notes "Layout reestruturado conforme a referência (barra superior, grade 4 colunas) + cadastro rápido por leitor."
+npm run dist:win
+gh release create v1.3.0 dist/PDV-Offline-1.3.0-x64.exe dist/PDV-Offline-Portatil-1.3.0.exe \
+  --title "PDV Offline 1.3.0" --notes "descreva as mudanças"
 ```
 
 ## 10. Desenvolvimento
