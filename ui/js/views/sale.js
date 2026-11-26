@@ -388,9 +388,29 @@ export async function render(host, ctx) {
       return;
     }
 
-    // 3) Código de barras ainda não cadastrado
-    const looksLikeBarcode = /^[0-9]{6,64}$/.test(term);
-    if (looksLikeBarcode) {
+    // 3) Código não cadastrado: entende o que o código é antes de agir
+    let analysis = null;
+    if (/^[0-9A-Za-z._-]{6,64}$/.test(term)) {
+      try {
+        analysis = (await api.call('barcode.analyze', { code: term }, { silent: true })).analysis;
+      } catch {
+        analysis = null;
+      }
+    }
+
+    if (analysis && analysis.kind === 'cupom') {
+      toast.info('Código de cupom', analysis.hint);
+      return;
+    }
+
+    if (analysis && analysis.kind === 'logistica') {
+      toast.warning('Código de caixa/fardo', analysis.hint);
+      return;
+    }
+
+    // Códigos que fazem sentido no catálogo: fabricante, etiqueta da loja ou código livre.
+    const registrable = ['varejo', 'interno', 'peso-variavel', 'personalizado', 'livro'];
+    if (analysis && registrable.includes(analysis.kind)) {
       if (!store.isAdmin) {
         toast.warning(
           'Código não cadastrado',
@@ -398,7 +418,7 @@ export async function render(host, ctx) {
         );
         return;
       }
-      const created = await quickCreateProduct(term);
+      const created = await quickCreateProduct(term, analysis);
       if (created) {
         searchInput.value = '';
         state.search = '';
@@ -418,7 +438,7 @@ export async function render(host, ctx) {
    * @param {string} barcode
    * @returns {Promise<object|null>}
    */
-  function quickCreateProduct(barcode) {
+  function quickCreateProduct(barcode, analysis = null) {
     return new Promise((resolve) => {
       let settled = false;
       const finish = (value) => {
@@ -500,10 +520,13 @@ export async function render(host, ctx) {
           { class: 'stack', style: { gap: '14px' } },
           h(
             'div',
-            { class: 'row', style: { gap: '10px' } },
+            { class: 'row', style: { gap: '8px', flexWrap: 'wrap' } },
             h('span', { class: 'chip chip--brand' }, icon('barcode', { size: 13 }), barcode),
-            h('span', { class: 'field__hint' }, 'O código lido será gravado no cadastro do produto.'),
+            analysis ? h('span', { class: 'chip chip--outline' }, analysis.format) : null,
+            analysis && analysis.country ? h('span', { class: 'chip chip--outline' }, analysis.country) : null,
+            analysis && analysis.kind !== 'varejo' ? h('span', { class: 'chip chip--amber' }, analysis.kindLabel) : null,
           ),
+          h('span', { class: 'field__hint' }, analysis ? analysis.hint : 'O código lido será gravado no cadastro do produto.'),
           field({ label: 'Nome do produto', required: true, control: nameInput }),
           h(
             'div',

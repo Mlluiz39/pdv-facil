@@ -449,11 +449,46 @@ export async function render(host, ctx) {
         }
       },
     });
+    const barcodeHint = h('div', { class: 'field__hint' }, 'Aceita EAN-13, EAN-8, UPC-A, GTIN-14 ou código interno da loja.');
+
+    /** Mostra o que o código realmente é (formato, país, validade, tipo de etiqueta). */
+    const inspectBarcode = debounce(async () => {
+      const code = barcodeInput.value.trim();
+      if (!code) {
+        mount(barcodeHint, 'Aceita EAN-13, EAN-8, UPC-A, GTIN-14 ou código interno da loja.');
+        return;
+      }
+      try {
+        const { analysis } = await api.call('barcode.analyze', { code }, { silent: true });
+        const chipTone = analysis.checkDigitOk === false ? 'rose' : analysis.kind === 'varejo' ? 'green' : 'amber';
+        mount(
+          barcodeHint,
+          h(
+            'div',
+            { class: 'row', style: { gap: '6px', flexWrap: 'wrap', marginTop: '2px' } },
+            chip(analysis.format, chipTone),
+            analysis.country ? chip(analysis.country, 'outline') : null,
+            // Em etiqueta interna o dígito pode não seguir o padrão: não alarmar.
+            analysis.checkDigitOk === false && (analysis.kind === 'varejo' || analysis.kind === 'livro')
+              ? chip('dígito verificador inválido', 'rose')
+              : analysis.checkDigitOk
+                ? chip('válido', 'green')
+                : null,
+            analysis.kind !== 'varejo' ? chip(analysis.kindLabel, 'amber') : null,
+          ),
+          h('div', { style: { marginTop: '4px', lineHeight: '1.5' } }, analysis.hint),
+        );
+      } catch {
+        /* a dica é informativa: falha não bloqueia o cadastro */
+      }
+    }, 350);
+
     const barcodeInput = h('input', {
       class: 'input',
       type: 'text',
       value: product?.barcode || options.barcode || '',
       placeholder: 'Escaneie ou digite',
+      onInput: () => inspectBarcode(),
       // O leitor "digita" o código; manter o foco no nome agiliza o cadastro.
       onKeydown: (event) => {
         if (event.key === 'Enter') {
@@ -494,6 +529,8 @@ export async function render(host, ctx) {
       product?.unit || 'UN',
     );
 
+    if (barcodeInput.value) inspectBarcode();
+
     const saveButton = h('button', { class: 'btn btn--primary', type: 'button' }, editing ? 'Salvar alterações' : 'Cadastrar produto');
 
     const modal = openModal({
@@ -507,7 +544,13 @@ export async function render(host, ctx) {
           'div',
           { class: 'form-grid' },
           field({ label: 'Nome do produto', required: true, control: nameInput, className: 'span-2' }),
-          field({ label: 'Código de barras', control: barcodeInput, hint: 'Usado pelo leitor óptico na venda.' }),
+          h(
+            'div',
+            { class: 'field' },
+            h('label', { class: 'field__label' }, 'Código de barras'),
+            barcodeInput,
+            barcodeHint,
+          ),
           field({ label: 'Categoria', control: categorySelect }),
           field({ label: 'Unidade', control: unitSelect, hint: 'KG/L permitem venda por peso.' }),
           field({ label: 'Preço de venda (R$)', required: true, control: priceInput }),
@@ -558,6 +601,28 @@ export async function render(host, ctx) {
         nameInput.focus();
         return;
       }
+      // Código de fabricante com dígito verificador inválido: confirma antes de gravar.
+      try {
+        const { analysis } = await api.call('barcode.analyze', { code: payload.barcode }, { silent: true });
+        if (analysis.checkDigitOk === false) {
+          const proceed = await confirmDialog({
+            title: 'Código com dígito verificador inválido',
+            message:
+              `O código ${payload.barcode} não passa na validação do ${analysis.format}. ` +
+              'Isso costuma indicar erro de digitação ou etiqueta danificada — mas códigos internos da loja podem não seguir a regra. Salvar mesmo assim?',
+            confirmLabel: 'Salvar assim',
+            cancelLabel: 'Corrigir código',
+            tone: 'danger',
+          });
+          if (!proceed) {
+            barcodeInput.focus();
+            return;
+          }
+        }
+      } catch {
+        /* se a análise falhar, segue o cadastro */
+      }
+
       saveButton.classList.add('is-loading');
       try {
         if (editing) {

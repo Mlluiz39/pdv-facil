@@ -145,7 +145,49 @@ Códigos aceitos: **6 a 64 caracteres** (números, letras, `-`, `.` e `_`).
 
 ---
 
-## 5. Comprovante (impressora térmica 80 mm)
+## 5. O que dá (e o que não dá) para tirar de um código de barras
+
+Um código de barras de varejo (EAN-13) carrega **apenas o GTIN — o identificador do produto**:
+
+```
+789 10003 15507
+└──┘ └───────┘ └─┘
+país  item       dígito verificador
+```
+
+| Informação | Existe no código? | Como o sistema trata |
+|---|---|---|
+| Identificador do produto (GTIN) | **Sim** | chave do cadastro e da venda |
+| Dígito verificador | **Sim** | validado a cada leitura; evita erro de digitação/etiqueta danificada |
+| País de registro (prefixo GS1) | **Sim** (ex.: `789`/`790` = Brasil) | exibido como etiqueta no cadastro |
+| Faixa de uso (loja/balança, cupom, livro, caixa) | **Sim** (faixas 02x, 2xx, 981-984, 978-979, GTIN-14) | avisa o operador o que é o código |
+| Nome do produto | **Não** | digitado no cadastro (ou importado/consultado) |
+| Preço | **Não — nunca** | é decisão da loja (gôndola + sistema) |
+| Peso/validade/lote | **Só** em etiquetas de balança/interno, com o layout do seu equipamento | detectado como “uso interno da loja” |
+
+Ou seja: o código **poupa digitação do identificador**, mas não entrega nome nem preço. O que o sistema faz com isso hoje:
+
+1. **Valida na hora** — ao escanear/digitar no cadastro, aparece `EAN-13 • Brasil • válido`; se o dígito não fecha, mostra `dígito verificador inválido` e pede confirmação antes de gravar (etiqueta danificada / erro de leitura).
+2. **Explica o tipo de etiqueta** — `uso interno da loja (200–299)`, `peso variável`, `cupom`, `ISBN (livro)`, `GTIN-14 (caixa/fardo)`. Cupom e código de caixa são recusados na venda com mensagem clara.
+3. **Cadastro em sequência** — escaneou → nome → Enter → preço → Enter → foco volta ao leitor.
+4. **Cadastro direto na venda** — código desconhecido abre o formulário já preenchido e o item entra no carrinho.
+
+### De onde viria nome e preço, se você quiser automatizar
+
+Isso **não está no código**: vem de uma base de dados. Opções reais:
+
+| Fonte | O que entrega | Observação |
+|---|---|---|
+| Sua planilha/fornecedor (XML da NF-e) | nome, preço de compra, unidade, quantidade | melhor caminho para carga inicial; posso implementar importação de XML/CSV |
+| GS1 Brasil — Consulta GTIN / GEPIR | empresa fabricante (razão social) | exige cadastro/consulta junto à GS1; não traz nome comercial nem preço |
+| Bases comerciais (Cosmos/Bluesoft, EAN-Search) | nome, marca, categoria, às vezes preço de referência | APIs pagas, exigem token e **internet** |
+| Open Food Facts (grátis, aberta) | nome, marca, quantidade, categoria de alimentos | boa cobertura em produtos industrializados; **exige internet** |
+
+O PDV foi feito para funcionar **offline** (nada de internet por padrão). Se quiser, eu adiciono uma **consulta opcional** — botão “Buscar nome pela internet” no cadastro, desligada por padrão, com aviso e cache local — ou uma **importação de planilha/XML da nota fiscal** para carregar o catálogo de uma vez. As duas coisas são offline-friendly (a importação é 100% local).
+
+---
+
+## 6. Comprovante (impressora térmica 80 mm)
 
 - Modelo **não fiscal**, com dados da loja, itens, totais, pagamento, troco, operador e cliente.
 - Botão **Imprimir** abre a janela do Windows já com layout de bobina 80 mm (`@page size: 80mm auto`).
@@ -156,7 +198,7 @@ Ajuste nome da loja, CNPJ, endereço, telefone, slogan e mensagem de rodapé em 
 
 ---
 
-## 6. Relatórios e exportação
+## 7. Relatórios e exportação
 
 - **Painel**: vendas do dia e do mês, ticket médio, últimos 7 dias, formas de pagamento, produtos mais vendidos e alertas de estoque baixo.
 - **Relatórios**: faturamento, ticket médio, lucro estimado (com base no custo), descontos, cancelamentos, série diária, mix de pagamentos, desempenho por operador, produtos vendidos com lucro, melhores clientes e movimentação de estoque.
@@ -164,7 +206,7 @@ Ajuste nome da loja, CNPJ, endereço, telefone, slogan e mensagem de rodapé em 
 
 ---
 
-## 7. Backup e segurança dos dados
+## 8. Backup e segurança dos dados
 
 - **Backup**: *Configurações → Banco de dados local → Fazer backup* gera uma cópia consistente (`VACUUM INTO`).
 - Guarde o arquivo fora da máquina (pendrive/nuvem). Também é possível copiar `data\pdv.db` com o app fechado.
@@ -174,7 +216,7 @@ Ajuste nome da loja, CNPJ, endereço, telefone, slogan e mensagem de rodapé em 
 
 ---
 
-## 8. Arquitetura do projeto
+## 9. Arquitetura do projeto
 
 ```
 electron/            processo principal (janela, IPC, protocolo app://, backup, CSV)
@@ -204,7 +246,7 @@ Decisões técnicas relevantes:
 
 ---
 
-## 9. Publicação no GitHub
+## 10. Publicação no GitHub
 
 O código-fonte vive no repositório. **Os instaladores não ficam no Git** (cada `.exe` tem ~110 MB e o GitHub limita arquivos a 100 MB): publique-os como *Release* no GitHub ou distribua pelo pendrive/Google Drive.
 
@@ -226,7 +268,7 @@ gh release create v1.3.0 dist/PDV-Offline-1.3.0-x64.exe dist/PDV-Offline-Portati
   --title "PDV Offline 1.3.0" --notes "descreva as mudanças"
 ```
 
-## 10. Desenvolvimento
+## 11. Desenvolvimento
 
 ```bash
 npm install          # dependências (Electron + electron-builder)
@@ -263,7 +305,7 @@ No Windows o `electron-builder` aplica o ícone (`build/icon.png`) e as propried
 
 ---
 
-## 11. Fidelidade ao layout de referência (medido, não "no olho")
+## 12. Fidelidade ao layout de referência (medido, não "no olho")
 
 O PDF `Apresentação • PDV Offline.pdf` é uma apresentação impressa: as telas entram nele como **imagens**, então não há código para copiar. A reconstrução foi feita por **medição programática** dessas imagens (paleta, posições, tamanhos, vãos, alturas de texto) e cada medida foi aplicada no CSS e conferida no app renderizado em 1366×900.
 
@@ -311,11 +353,11 @@ node scripts/measure-app.mjs 1366 900
 
 ---
 
-## 12. Verificação desta build
+## 13. Verificação desta build
 
 | Verificação | Resultado |
 |---|---|
-| Testes de integração dos serviços (`npm test`) | 28/28 |
+| Testes de integração e utilitários (`npm test`) | 35/35 |
 | Teste ponta a ponta da interface, modo desenvolvimento (`npm run test:ui`) | 38/38 |
 | Medidas da interface × referência (10 medidas) | 10/10 dentro da tolerância |
 | Sintaxe de todos os módulos JS (`npm run check`) | 43/43 |
@@ -323,7 +365,7 @@ node scripts/measure-app.mjs 1366 900
 
 O teste e2e percorre: login, painel, abertura de caixa, venda com desconto e troco, histórico, comprovante 80 mm, cadastro de produto/cliente/usuário, cadastro rápido pelo leitor (código novo e repetido), cadastro de código lido durante a venda, ajuste de estoque auditado, cancelamento com motivo, fechamento de caixa e checagens de layout (overflow horizontal, alvo mínimo WCAG de 24 px, erros de console).
 
-## 13. Observações e limites
+## 14. Observações e limites
 
 - O comprovante é **não fiscal** (sem integração SEFAZ/NFC-e).
 - O sistema é **monousuário por instalação**: um banco, uma máquina. Para várias lojas, use uma cópia por loja.

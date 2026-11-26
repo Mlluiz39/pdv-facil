@@ -1,7 +1,7 @@
 {
   "name": "pdv-offline",
   "productName": "PDV Offline",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "PDV offline para Windows 11: vendas, caixa, estoque, leitor de código de barras e relatórios com banco SQLite local",
   "main": "electron/main.js",
   "author": {

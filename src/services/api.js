@@ -10,6 +10,7 @@ const cash = require('./cash');
 const sales = require('./sales');
 const reports = require('./reports');
 const settings = require('./settings');
+const gtin = require('../util/gtin');
 
 /**
  * Camada de aplicação exposta ao renderer via IPC.
@@ -63,6 +64,8 @@ function buildRegistry({ db, hooks }) {
     'products.list': { permission: 'any', handler: (params) => products.list(db, params || {}) },
     'products.search': { permission: 'any', handler: (params) => ({ items: products.search(db, params?.term, params?.limit) }) },
     'products.byBarcode': { permission: 'any', handler: (params) => ({ product: products.byBarcode(db, params?.barcode) }) },
+    // Leitura técnica do código (dígito verificador, país, tipo de etiqueta)
+    'barcode.analyze': { permission: 'any', handler: (params) => ({ analysis: gtin.analyze(params?.code) }) },
     'products.get': { permission: 'any', handler: (params) => ({ product: products.get(db, params?.id) }) },
     'products.stats': { permission: 'any', handler: () => products.stats(db) },
     'products.movements': {
