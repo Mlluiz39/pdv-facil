@@ -33,7 +33,9 @@ fi
 python3 scripts/make-icons.py
 
 if [ -z "$TARGET" ]; then
-  npx electron-builder --win --x64 --dir
+  # Sem instalador não há Wine para o rcedit: desliga a edição do .exe
+  # (ícone e propriedades de versão só entram no build feito no Windows).
+  npx electron-builder --win --x64 --dir -c.win.signAndEditExecutable=false
 else
   # shellcheck disable=SC2086
   npx electron-builder --win $TARGET --x64

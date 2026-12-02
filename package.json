@@ -17,7 +17,8 @@
     "icons": "python3 scripts/make-icons.py",
     "check": "python3 scripts/check-syntax.py",
     "pack:win": "electron-builder --win --x64 --dir",
-    "dist:win": "electron-builder --win nsis portable --x64"
+    "dist:win": "electron-builder --win nsis portable --x64 --publish never",
+    "dist:win:arm64": "electron-builder --win nsis portable --arm64 --publish never"
   },
   "devDependencies": {
     "electron": "^45.5.0",
@@ -43,21 +44,10 @@
     ],
     "win": {
       "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        },
-        {
-          "target": "portable",
-          "arch": [
-            "x64"
-          ]
-        }
+        "nsis",
+        "portable"
       ],
       "icon": "build/icon.ico",
-      "signAndEditExecutable": false,
       "artifactName": "PDV-Offline-${version}-${arch}.${ext}",
       "requestedExecutionLevel": "asInvoker"
     },
@@ -72,11 +62,16 @@
       "uninstallDisplayName": "PDV Offline",
       "deleteAppDataOnUninstall": false,
       "runAfterFinish": true,
+      "installerLanguages": [
+        "pt_BR",
+        "en_US"
+      ],
+      "displayLanguageSelector": false,
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico"
     },
     "portable": {
-      "artifactName": "PDV-Offline-Portatil-${version}.${ext}"
+      "artifactName": "PDV-Offline-Portatil-${version}-${arch}.${ext}"
     }
   }
 }

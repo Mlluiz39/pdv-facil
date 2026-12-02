@@ -1,0 +1,93 @@
+name: Build Windows
+
+# Gera o instalador NSIS e o portátil em um runner Windows (ícone e
+# propriedades de versão são embutidos no .exe só quando o build roda no
+# Windows). Tags v* também publicam os arquivos como GitHub Release.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    name: Testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  build:
+    name: Build ${{ matrix.arch }}
+    needs: test
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, arm64]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Gerar instalador e portátil
+        shell: bash
+        run: npx electron-builder --win nsis portable --${{ matrix.arch }} --publish never
+        env:
+          # Opcional: configure os secrets CSC_LINK e CSC_KEY_PASSWORD para
+          # assinar os executáveis e eliminar o aviso do SmartScreen.
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+
+      - name: Checksums
+        shell: bash
+        run: |
+          cd dist
+          sha256sum ./*.exe > "SHA256SUMS-${{ matrix.arch }}.txt"
+          cat "SHA256SUMS-${{ matrix.arch }}.txt"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdv-offline-${{ matrix.arch }}
+          path: |
+            dist/*.exe
+            dist/SHA256SUMS-*.txt
+          if-no-files-found: error
+
+  release:
+    name: Publicar release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Publicar no GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${GITHUB_REF_NAME}" -R "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" dist/*.exe dist/*.txt -R "${GITHUB_REPOSITORY}" --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" dist/*.exe dist/*.txt -R "${GITHUB_REPOSITORY}" \
+              --title "PDV Offline ${GITHUB_REF_NAME}" --generate-notes
+          fi

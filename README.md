@@ -14,9 +14,11 @@ O visual segue a referência de design em `~/Downloads/apresentacao_sistema_pdv.
 
 ## 1. Como instalar no Windows 11
 
+> **Compatibilidade:** Windows 10 e Windows 11, 64 bits. No Windows 11 ARM o `.exe` x64 roda em emulação (ou use o build `arm64`). Windows 7/8/8.1 e Windows 32 bits **não** são suportados pelo Electron 45. A máquina de destino não precisa de Node, .NET, Visual C++ nem banco de dados instalado. Detalhes em [BUILD.md](BUILD.md).
+
 ### Opção A — Instalador (recomendado)
 
-1. Copie `dist/PDV-Offline-1.0.0-x64.exe` para o Windows.
+1. Copie `dist/PDV-Offline-1.2.1-x64.exe` para o Windows.
 2. Execute e conclua a instalação (não exige administrador; instala no perfil do usuário).
 3. Abra pelo atalho **PDV Offline** na área de trabalho ou no menu Iniciar.
 
@@ -28,7 +30,7 @@ Os dados ficam em:
 
 ### Opção B — Portátil (pendrive / sem instalar)
 
-1. Copie `dist/PDV-Offline-Portatil-1.0.0.exe` para a pasta desejada (ou pendrive).
+1. Copie `dist/PDV-Offline-Portatil-1.2.1-x64.exe` para a pasta desejada (ou pendrive).
 2. Execute. Na primeira vez o app cria uma pasta `data\` **ao lado do executável**, com o banco dentro.
 
 Assim o PDV inteiro (programa + dados) viaja junto e pode ser copiado para outra máquina.
@@ -254,7 +256,7 @@ O código-fonte vive no repositório. **Os instaladores não ficam no Git** (cad
 git clone git@github.com:Mlluiz39/pdv-facil.git
 cd pdv-facil
 npm install
-npm run dist:win     # gera os .exe em dist/ (precisa de Wine no Linux)
+npm run dist:win     # gera os .exe em dist/ (recomendado: rodar no Windows)
 ```
 
 Os instaladores desta versão já estão publicados em
@@ -264,9 +266,11 @@ Para publicar uma nova versão:
 
 ```bash
 npm run dist:win
-gh release create v1.3.0 dist/PDV-Offline-1.3.0-x64.exe dist/PDV-Offline-Portatil-1.3.0.exe \
+gh release create v1.3.0 dist/PDV-Offline-1.3.0-x64.exe dist/PDV-Offline-Portatil-1.3.0-x64.exe \
   --title "PDV Offline 1.3.0" --notes "descreva as mudanças"
 ```
+
+Alternativa sem depender da sua máquina: `git tag v1.3.0 && git push origin v1.3.0` — o workflow `.github/workflows/build-windows.yml` compila x64 e ARM64 no Windows e publica a Release com os checksums.
 
 ## 11. Desenvolvimento
 
@@ -294,14 +298,15 @@ O teste e2e (`scripts/e2e.mjs`) percorre login, painel, abertura de caixa, venda
 
 ### Gerar o instalador com ícone personalizado
 
-O build feito fora do Windows não embute o ícone no `.exe` (o `rcedit` depende de Wine). Para um executável totalmente personalizado, rode no próprio Windows:
+O `.exe` recebe ícone, nome do produto e propriedades de versão pelo `rcedit`, que roda nativamente no Windows (no Linux, via Wine). O caminho oficial é compilar no Windows — localmente ou pelo workflow do GitHub Actions:
 
 ```powershell
-npm install
-npm run dist:win
+npm ci
+npm run dist:win        # x64: instalador + portátil
+npm run dist:win:arm64  # opcional: Windows on ARM nativo
 ```
 
-No Windows o `electron-builder` aplica o ícone (`build/icon.png`) e as propriedades de versão ao executável.
+Compatibilidade, assinatura digital e checklist de instalação em máquina limpa: [BUILD.md](BUILD.md).
 
 ---
 
