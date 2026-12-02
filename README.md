@@ -1,9 +1,9 @@
-# PDV Offline — Windows 11 (v1.2.0)
+# PDV Offline — Windows 11 (v1.2.2)
 
 [![Repositório](https://img.shields.io/badge/GitHub-Mlluiz39%2Fpdv--facil-181717?logo=github)](https://github.com/Mlluiz39/pdv-facil)
-[![Baixar](https://img.shields.io/badge/Baixar-instalador%20v1.2.0-d9622b)](https://github.com/Mlluiz39/pdv-facil/releases/latest)
+[![Baixar](https://img.shields.io/badge/Baixar-instalador%20v1.2.2-d9622b)](https://github.com/Mlluiz39/pdv-facil/releases/latest)
 
-**Baixar:** [PDV-Offline-1.2.0-x64.exe](https://github.com/Mlluiz39/pdv-facil/releases/download/v1.2.0/PDV-Offline-1.2.0-x64.exe) (instalador) · [PDV-Offline-Portatil-1.2.0.exe](https://github.com/Mlluiz39/pdv-facil/releases/download/v1.2.0/PDV-Offline-Portatil-1.2.0.exe) (portátil)
+**Baixar:** [PDV-Offline-1.2.2-x64.exe](https://github.com/Mlluiz39/pdv-facil/releases/download/v1.2.2/PDV-Offline-1.2.2-x64.exe) (instalador) · [PDV-Offline-Portatil-1.2.2-x64.exe](https://github.com/Mlluiz39/pdv-facil/releases/download/v1.2.2/PDV-Offline-Portatil-1.2.2-x64.exe) (portátil)
 
 Sistema de ponto de venda **100% local** para Windows 11: vendas, caixa, estoque, clientes, usuários, histórico, relatórios e comprovante em bobina de 80 mm.
 Aplicativo desktop (Electron) com **banco SQLite na própria máquina** — não precisa de internet, servidor, Docker ou conta em nuvem.
@@ -18,7 +18,7 @@ O visual segue a referência de design em `~/Downloads/apresentacao_sistema_pdv.
 
 ### Opção A — Instalador (recomendado)
 
-1. Copie `dist/PDV-Offline-1.2.1-x64.exe` para o Windows.
+1. Copie `dist/PDV-Offline-1.2.2-x64.exe` para o Windows.
 2. Execute e conclua a instalação (não exige administrador; instala no perfil do usuário).
 3. Abra pelo atalho **PDV Offline** na área de trabalho ou no menu Iniciar.
 
@@ -30,7 +30,7 @@ Os dados ficam em:
 
 ### Opção B — Portátil (pendrive / sem instalar)
 
-1. Copie `dist/PDV-Offline-Portatil-1.2.1-x64.exe` para a pasta desejada (ou pendrive).
+1. Copie `dist/PDV-Offline-Portatil-1.2.2-x64.exe` para a pasta desejada (ou pendrive).
 2. Execute. Na primeira vez o app cria uma pasta `data\` **ao lado do executável**, com o banco dentro.
 
 Assim o PDV inteiro (programa + dados) viaja junto e pode ser copiado para outra máquina.
@@ -260,7 +260,7 @@ npm run dist:win     # gera os .exe em dist/ (recomendado: rodar no Windows)
 ```
 
 Os instaladores desta versão já estão publicados em
-**https://github.com/Mlluiz39/pdv-facil/releases/tag/v1.2.0**.
+**https://github.com/Mlluiz39/pdv-facil/releases/tag/v1.2.2**.
 
 Para publicar uma nova versão:
 

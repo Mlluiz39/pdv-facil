@@ -71,10 +71,10 @@ Saída em `dist\`:
 
 | Arquivo | Para que serve |
 |---|---|
-| `PDV-Offline-1.2.1-x64.exe` | instalador NSIS (assistente: escolhe usuário ou máquina) |
-| `PDV-Offline-Portatil-1.2.1-x64.exe` | executável único, sem instalar, dados ao lado |
-| `PDV-Offline-1.2.1-arm64.exe` | instalador nativo para Windows on ARM |
-| `PDV-Offline-Portatil-1.2.1-arm64.exe` | portátil nativo para Windows on ARM |
+| `PDV-Offline-<versão>-x64.exe` | instalador NSIS (assistente: escolhe usuário ou máquina) |
+| `PDV-Offline-Portatil-<versão>-x64.exe` | executável único, sem instalar, dados ao lado |
+| `PDV-Offline-<versão>-arm64.exe` | instalador nativo para Windows on ARM |
+| `PDV-Offline-Portatil-<versão>-arm64.exe` | portátil nativo para Windows on ARM |
 
 ### 3.2 No Linux/macOS (Wine)
 
