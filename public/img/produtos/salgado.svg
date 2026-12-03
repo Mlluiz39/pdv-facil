@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Salgado">
+  <rect width="200" height="200" rx="28" fill="#FEF9C3"/>
+  <path d="M40 132c10-44 110-44 120 0 0 20-27 32-60 32s-60-12-60-32z" fill="#D97706"/>
+  <path d="M62 116c20-13 56-13 76 0M70 132c15-7 45-7 60 0" fill="none" stroke="#92400E" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="86" cy="104" r="5" fill="#FDE68A"/>
+  <circle cx="116" cy="110" r="4" fill="#FDE68A"/>
+</svg>

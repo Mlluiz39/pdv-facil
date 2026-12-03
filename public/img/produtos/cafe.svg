@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Café">
+  <rect width="200" height="200" rx="28" fill="#FEF3C7"/>
+  <path d="M52 84h80c0 32-18 58-40 58S52 116 52 84z" fill="#78350F"/>
+  <path d="M132 92h16a16 16 0 0 1 0 32h-16" stroke="#78350F" stroke-width="9" fill="none"/>
+  <ellipse cx="92" cy="150" rx="56" ry="10" fill="#B45309"/>
+  <path d="M76 48c-6 9 6 15 0 24m20-24c-6 9 6 15 0 24m20-24c-6 9 6 15 0 24" fill="none" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>
+</svg>

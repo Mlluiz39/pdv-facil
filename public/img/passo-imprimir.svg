@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Imprimir o cupom">
+  <rect width="480" height="300" rx="28" fill="#FBF3E9"/>
+  <circle cx="92" cy="72" r="38" fill="#FDE7D8"/>
+  <circle cx="404" cy="238" r="32" fill="#E8F3EA"/>
+  <path d="M170 68h140v70H170z" fill="#FFF8F2" stroke="#E2D7C7" stroke-width="2"/>
+  <path d="M184 84h112" stroke="#E9E1D6" stroke-width="8" stroke-linecap="round"/>
+  <path d="M184 102h112" stroke="#E9E1D6" stroke-width="8" stroke-linecap="round"/>
+  <path d="M184 120h68" stroke="#E9E1D6" stroke-width="8" stroke-linecap="round"/>
+  <path d="M164 146h152l12 98H152z" fill="#2A2420"/>
+  <rect x="140" y="158" width="200" height="26" rx="13" fill="#3B332C"/>
+  <rect x="196" y="196" width="88" height="30" rx="8" fill="#FFF8F2"/>
+  <path d="M206 206h68M206 216h44" stroke="#D9CFC1" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="340" cy="240" r="26" fill="#1F7A4D"/>
+  <path d="M328 240l8 8 15-17" fill="none" stroke="#FFF8F2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(166 256)">
+    <rect x="0" y="0" width="88" height="28" rx="6" fill="#FFFFFF" stroke="#E2D7C7"/>
+    <path d="M12 10h60M12 19h40" stroke="#E9E1D6" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path d="M258 40v20M248 50h20" stroke="#D9622B" stroke-width="7" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Outro produto">
+  <rect width="200" height="200" rx="28" fill="#F1F0F6"/>
+  <path d="M60 74l40-22 40 22v56l-40 22-40-22z" fill="#FFFFFF" stroke="#9C93B8" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M60 74l40 22 40-22M100 96v56" fill="none" stroke="#9C93B8" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="132" cy="132" r="16" fill="#6D5FA8"/>
+  <path d="M132 124v16M124 132h16" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+</svg>

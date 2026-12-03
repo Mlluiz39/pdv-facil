@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Receber o pagamento">
+  <rect width="480" height="300" rx="28" fill="#F5F2FB"/>
+  <circle cx="384" cy="68" r="42" fill="#EDE7FA"/>
+  <circle cx="86" cy="238" r="30" fill="#FDE7D8"/>
+  <rect x="64" y="74" width="170" height="108" rx="14" fill="#2563EB"/>
+  <rect x="64" y="74" width="170" height="108" rx="14" fill="url(#card)"/>
+  <defs>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#4F46E5"/>
+    </linearGradient>
+  </defs>
+  <rect x="82" y="112" width="34" height="24" rx="5" fill="#FAD75B"/>
+  <path d="M82 150h120" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="186" cy="156" r="9" fill="#FFFFFF" opacity=".9"/>
+  <circle cx="152" cy="156" r="9" fill="#FFFFFF" opacity=".55"/>
+  <g>
+    <rect x="270" y="92" width="136" height="176" rx="18" fill="#2A2420"/>
+    <rect x="286" y="112" width="104" height="82" rx="10" fill="#DFF5E7"/>
+    <rect x="296" y="124" width="84" height="10" rx="5" fill="#1F7A4D"/>
+    <rect x="296" y="142" width="56" height="8" rx="4" fill="#8CC7A6"/>
+    <rect x="296" y="158" width="70" height="8" rx="4" fill="#8CC7A6"/>
+    <g fill="#4A4038">
+      <circle cx="300" cy="220" r="9"/><circle cx="326" cy="220" r="9"/><circle cx="352" cy="220" r="9"/>
+      <circle cx="300" cy="244" r="9"/><circle cx="326" cy="244" r="9"/><circle cx="352" cy="244" r="9"/>
+    </g>
+    <rect x="370" y="214" width="16" height="16" rx="8" fill="#1F7A4D"/>
+  </g>
+  <g transform="translate(118 218)">
+    <path d="M-22 0l22 22L22 0 0-22z" fill="#32BCAD"/>
+    <path d="M-9 0l9 9 9-9-9-9z" fill="#FFFFFF" opacity=".85"/>
+  </g>
+  <rect x="156" y="206" width="94" height="52" rx="8" fill="#8FC9A8"/>
+  <rect x="166" y="216" width="74" height="32" rx="5" fill="#BFE3CD"/>
+  <circle cx="203" cy="232" r="9" fill="#5EA47C"/>
+  <circle cx="94" cy="182" r="13" fill="#F2B705"/>
+  <circle cx="94" cy="182" r="8" fill="#FAD75B"/>
+</svg>

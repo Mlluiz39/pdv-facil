@@ -1,0 +1,15 @@
+services:
+  pdv:
+    build: .
+    container_name: pdv_app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - TZ=America/Sao_Paulo
+      - ADMIN_EMAIL=admin@pdv.local
+      - ADMIN_SENHA=admin123
+      - ADMIN_NOME=Administrador
+    volumes:
+      - ./data:/app/data

@@ -1,0 +1,9 @@
+Esta pasta (`src/`) é uma versão modular de referência do front-end.
+
+O sistema que realmente roda é servido a partir de `public/`:
+
+- `public/app.js` — aplicação React completa (sem etapa de build).
+- `public/app.css` — interface.
+- `public/vendor/` — React 18 local, para funcionar offline.
+
+Não é necessário compilar nada para usar o PDV.

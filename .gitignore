@@ -1,14 +1,5 @@
-# dependências e artefatos de build
-node_modules/
-dist/
-*.log
-
-# banco de dados local do PDV (dados de operação não vão para o repositório)
-data/
-*.db
-*.db-wal
-*.db-shm
-
-# sistema
+node_modules
+data/*.db*
+data/backups/
 .DS_Store
-Thumbs.db
+dist

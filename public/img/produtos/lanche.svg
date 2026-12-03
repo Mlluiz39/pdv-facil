@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Lanche">
+  <rect width="200" height="200" rx="28" fill="#FFEDD5"/>
+  <path d="M42 120l116-68v68z" fill="#FDE68A"/>
+  <path d="M48 116l104-60" stroke="#16A34A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M50 126l102-58" stroke="#DC2626" stroke-width="7" stroke-linecap="round"/>
+  <path d="M52 136l100-56" stroke="#F59E0B" stroke-width="7" stroke-linecap="round"/>
+  <path d="M42 146l116-66v66z" fill="#FBBF24"/>
+</svg>

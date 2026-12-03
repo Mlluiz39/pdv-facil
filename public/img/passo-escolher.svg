@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Escolher os produtos">
+  <rect width="480" height="300" rx="28" fill="#F3F7F2"/>
+  <circle cx="78" cy="66" r="34" fill="#E3F2E8"/>
+  <circle cx="408" cy="244" r="40" fill="#FDE7D8"/>
+  <g>
+    <rect x="54" y="84" width="112" height="148" rx="16" fill="#FFFFFF" stroke="#E2D7C7" stroke-width="2"/>
+    <rect x="66" y="96" width="88" height="82" rx="11" fill="#E0F2FE"/>
+    <path d="M102 112h16v6h-16z" fill="#0284C7"/>
+    <path d="M98 120h24c4 0 7 3 7 7v40c0 5-4 8-8 8h-22c-4 0-8-3-8-8v-40c0-4 3-7 7-7z" fill="#38BDF8"/>
+    <rect x="94" y="134" width="32" height="20" rx="3" fill="#BAE6FD"/>
+    <rect x="70" y="190" width="80" height="9" rx="4.5" fill="#D9CFC1"/>
+    <rect x="70" y="205" width="46" height="9" rx="4.5" fill="#E9E1D6"/>
+  </g>
+  <g>
+    <rect x="184" y="58" width="112" height="160" rx="16" fill="#FFFFFF" stroke="#D9622B" stroke-width="3"/>
+    <rect x="196" y="70" width="88" height="90" rx="11" fill="#FEF3C7"/>
+    <ellipse cx="240" cy="118" rx="28" ry="23" fill="#FBBF24"/>
+    <circle cx="231" cy="110" r="4" fill="#D97706"/>
+    <circle cx="246" cy="116" r="3.4" fill="#B45309"/>
+    <circle cx="237" cy="127" r="3" fill="#D97706"/>
+    <rect x="200" y="172" width="80" height="9" rx="4.5" fill="#D9CFC1"/>
+    <rect x="200" y="187" width="44" height="9" rx="4.5" fill="#E9E1D6"/>
+    <circle cx="240" cy="182" r="34" fill="#D9622B" opacity=".14"/>
+    <circle cx="240" cy="182" r="23" fill="#D9622B"/>
+    <path d="M240 171v22M229 182h22" stroke="#FFF8F2" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect x="314" y="84" width="112" height="148" rx="16" fill="#FFFFFF" stroke="#E2D7C7" stroke-width="2"/>
+    <rect x="326" y="96" width="88" height="82" rx="11" fill="#FCE7F3"/>
+    <path d="M350 150l38-38v38z" fill="#F472B6"/>
+    <path d="M350 132l38-38v12l-38 38z" fill="#FB7185"/>
+    <rect x="330" y="190" width="80" height="9" rx="4.5" fill="#D9CFC1"/>
+    <rect x="330" y="205" width="46" height="9" rx="4.5" fill="#E9E1D6"/>
+  </g>
+  <path d="M88 262h300" stroke="#D9CFC1" stroke-width="8" stroke-linecap="round"/>
+  <g transform="translate(398 196)">
+    <circle r="28" fill="#D9622B"/>
+    <path d="M-11 0l8 8L12-9" fill="none" stroke="#FFF8F2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

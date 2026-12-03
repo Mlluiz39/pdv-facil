@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Abrir o caixa">
+  <rect width="480" height="300" rx="28" fill="#FBF3E9"/>
+  <circle cx="398" cy="74" r="44" fill="#FDE7D8"/>
+  <circle cx="82" cy="226" r="34" fill="#E8F3EA"/>
+  <rect x="88" y="236" width="304" height="12" rx="6" fill="#E6D8C7"/>
+  <g transform="rotate(-9 240 132)">
+    <rect x="178" y="96" width="128" height="58" rx="9" fill="#8FC9A8"/>
+    <rect x="189" y="107" width="106" height="36" rx="6" fill="#BFE3CD"/>
+    <circle cx="242" cy="125" r="13" fill="#5EA47C"/>
+  </g>
+  <rect x="140" y="152" width="200" height="86" rx="13" fill="#2A2420"/>
+  <rect x="152" y="164" width="176" height="52" rx="8" fill="#D9622B"/>
+  <rect x="220" y="186" width="40" height="8" rx="4" fill="#FFF8F2" opacity=".9"/>
+  <rect x="152" y="222" width="176" height="6" rx="3" fill="#4A4038"/>
+  <circle cx="118" cy="128" r="15" fill="#F2B705"/>
+  <circle cx="118" cy="128" r="9" fill="#FAD75B"/>
+  <circle cx="334" cy="118" r="18" fill="#F2B705"/>
+  <circle cx="334" cy="118" r="11" fill="#FAD75B"/>
+  <path d="M368 196V158" stroke="#1F7A4D" stroke-width="9" stroke-linecap="round"/>
+  <path d="M352 174l16-16 16 16" fill="none" stroke="#1F7A4D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="402" cy="218" r="27" fill="#1F7A4D"/>
+  <path d="M389 218l9 9 16-18" fill="none" stroke="#FFF8F2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

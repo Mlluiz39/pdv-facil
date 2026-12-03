@@ -1,32 +1,42 @@
 {
-  "name": "pdv-offline",
-  "productName": "PDV Offline",
-  "version": "1.2.2",
-  "description": "PDV offline para Windows 11: vendas, caixa, estoque, leitor de código de barras e relatórios com banco SQLite local",
+  "name": "pdv-react-node",
+  "productName": "PDV Fácil",
+  "version": "1.1.0",
+  "description": "PDV Fácil: ponto de venda 100% offline com fotos, caixa, cupom 80mm, Electron, Node.js, React e SQLite",
   "main": "electron/main.js",
   "author": {
     "name": "MLLuiz DevTech"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "start": "electron .",
     "dev": "electron . --dev --remote-debugging-port=9222",
-    "test": "node --test \"tests/**/*.test.js\"",
-    "test:ui": "node scripts/e2e.mjs",
-    "icons": "python3 scripts/make-icons.py",
-    "check": "python3 scripts/check-syntax.py",
+    "server": "node server/index.js",
+    "server:dev": "node --watch server/index.js",
     "pack:win": "electron-builder --win --x64 --dir",
-    "dist:win": "electron-builder --win nsis portable --x64 --publish never",
-    "dist:win:arm64": "electron-builder --win nsis portable --arm64 --publish never"
+    "dist:win": "electron-builder --win nsis portable --x64"
+  },
+  "keywords": [
+    "pdv",
+    "electron",
+    "react",
+    "nodejs",
+    "sqlite",
+    "offline",
+    "cupom-termico",
+    "ponto-de-venda"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
   },
   "devDependencies": {
     "electron": "^45.5.0",
     "electron-builder": "^26.18.0"
   },
   "build": {
-    "appId": "br.com.mlluiz.pdvoffline",
-    "productName": "PDV Offline",
+    "appId": "br.com.mlluiz.pdvreactnode",
+    "productName": "PDV Fácil",
     "copyright": "Copyright © 2026 MLLuiz DevTech",
     "asar": true,
     "compression": "normal",
@@ -36,19 +46,30 @@
     },
     "files": [
       "electron/**/*",
-      "src/**/*",
-      "ui/**/*",
+      "server/**/*",
+      "public/**/*",
       "package.json",
       "!**/*.map",
       "!**/*.md"
     ],
     "win": {
       "target": [
-        "nsis",
-        "portable"
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
       ],
       "icon": "build/icon.ico",
-      "artifactName": "PDV-Offline-${version}-${arch}.${ext}",
+      "signAndEditExecutable": false,
+      "artifactName": "PDV-Facil-${version}-${arch}.${ext}",
       "requestedExecutionLevel": "asInvoker"
     },
     "nsis": {
@@ -58,20 +79,15 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "PDV Offline",
-      "uninstallDisplayName": "PDV Offline",
+      "shortcutName": "PDV Fácil",
+      "uninstallDisplayName": "PDV Fácil",
       "deleteAppDataOnUninstall": false,
       "runAfterFinish": true,
-      "installerLanguages": [
-        "pt_BR",
-        "en_US"
-      ],
-      "displayLanguageSelector": false,
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico"
     },
     "portable": {
-      "artifactName": "PDV-Offline-Portatil-${version}-${arch}.${ext}"
+      "artifactName": "PDV-Facil-Portatil-${version}.${ext}"
     }
   }
 }
